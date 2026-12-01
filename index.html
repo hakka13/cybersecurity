@@ -1,0 +1,925 @@
+<title>Безопасность в цифровой среде</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Rubik:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column. The sticky strip under the title lists the five blocks and doubles as navigation. Trainers share one component. */
+:root {
+  --bg: #F1F5F7;
+  --surface: #FBFDFE;
+  --surface-2: #E4ECF0;
+  --fg: #0F1F2A;
+  --muted: #455866;
+  --line: #CCD8DF;
+  --accent: #0A5C68;
+  --accent-fg: #FFFFFF;
+  --accent-soft: #D3E9EC;
+  --warn-bg: #FBE9C6;
+  --warn-fg: #6A3E00;
+  --good-bg: #D7EFE0;
+  --good-fg: #0E5A34;
+  --font-display: 'Rubik', 'Inter', Arial, sans-serif;
+  --font-body: 'Inter', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B151C;
+    --surface: #122029;
+    --surface-2: #1A2C37;
+    --fg: #E4ECF1;
+    --muted: #9FB2BF;
+    --line: #263B49;
+    --accent: #62C7D4;
+    --accent-fg: #04252B;
+    --accent-soft: #14343C;
+    --warn-bg: #3A2B0C;
+    --warn-fg: #F5C86A;
+    --good-bg: #12331F;
+    --good-fg: #7FD6A0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B151C;
+  --surface: #122029;
+  --surface-2: #1A2C37;
+  --fg: #E4ECF1;
+  --muted: #9FB2BF;
+  --line: #263B49;
+  --accent: #62C7D4;
+  --accent-fg: #04252B;
+  --accent-soft: #14343C;
+  --warn-bg: #3A2B0C;
+  --warn-fg: #F5C86A;
+  --good-bg: #12331F;
+  --good-fg: #7FD6A0;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 10;
+}
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+/* Sticky strip of blocks */
+.top {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 9;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.top .wrap { padding-top: 10px; padding-bottom: 10px; display: grid; gap: 8px; }
+.brand { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-family: var(--font-display); font-weight: 500; font-size: .95rem; }
+.brand small { color: var(--muted); font-family: var(--font-body); font-size: .8rem; white-space: nowrap; }
+.strip { display: flex; gap: 4px; }
+.seg {
+  flex: 1 1 0%;
+  min-width: 0;
+  padding: 7px 8px;
+  border-top: 4px solid var(--line);
+  border-radius: 0 0 6px 6px;
+  color: var(--fg);
+  text-decoration: none;
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.seg:hover { background: var(--surface-2); }
+.seg[aria-current="true"] { border-top-color: var(--accent); background: var(--accent-soft); }
+@media (max-width: 640px) {
+  .seg .l { display: none; }
+  .seg { text-align: center; }
+}
+
+/* Hero */
+.hero { padding-block: 48px 40px; }
+.hero .wrap { display: grid; gap: 32px; }
+@media (min-width: 880px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 56px; }
+}
+.eyebrow { font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.8rem); line-height: 1.05; letter-spacing: -.01em; }
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 56ch; margin-top: 20px; }
+.goal { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: grid; gap: 16px; }
+.goal-h { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-family: var(--font-body); font-weight: 600; }
+.goal-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.goal-list li { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 12px; }
+.goal-list li::before { content: ""; width: 18px; height: 18px; margin-top: 4px; border: 2px solid var(--accent); border-radius: 50%; grid-row: span 2; }
+.goal-list b { font-weight: 600; }
+.goal-list span { color: var(--muted); font-size: .95rem; }
+
+/* Blocks */
+.blk { padding-block: 56px; border-top: 1px solid var(--line); scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 80px); }
+.bh { display: grid; gap: 8px; margin-bottom: 32px; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.15; }
+.intro { font-size: 1.1rem; color: var(--muted); max-width: 62ch; }
+h3 { font-size: 1.35rem; line-height: 1.25; margin-top: 44px; margin-bottom: 12px; }
+.text { max-width: 66ch; color: var(--muted); }
+.text + .text { margin-top: 12px; }
+.src { font-size: .85rem; color: var(--muted); margin-top: 12px; max-width: 70ch; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px 32px; margin-bottom: 8px; }
+.stat { border-top: 2px solid var(--accent); padding-top: 12px; }
+.stat b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 3rem; line-height: 1; color: var(--accent); margin-bottom: 8px; }
+.stat span { color: var(--muted); }
+
+.signs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px 32px; margin-top: 20px; }
+.sign { border-top: 1px solid var(--line); padding-top: 12px; min-width: 0; }
+.sign h4 { font-size: 1.05rem; margin-bottom: 4px; }
+.sign p { color: var(--muted); }
+
+.tag { display: inline-block; padding: 2px 12px; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+.tag.warn { background: var(--warn-bg); color: var(--warn-fg); }
+.tag.good { background: var(--good-bg); color: var(--good-fg); }
+
+.vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 16px; }
+.vs > div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; min-width: 0; }
+.plain { margin: 12px 0 0; padding-left: 1.1rem; display: grid; gap: 6px; }
+
+.tablewrap { overflow-x: auto; margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; }
+th, td { text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+th { background: var(--surface-2); font-size: .85rem; font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; }
+.meter { display: inline-flex; gap: 3px; margin-right: 8px; vertical-align: middle; }
+.meter i { width: 14px; height: 6px; border-radius: 2px; background: var(--line); }
+.meter i.on { background: var(--accent); }
+
+.three { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px 32px; margin-top: 8px; }
+.three div { border-top: 2px solid var(--accent); padding-top: 12px; }
+.three b { display: block; font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 4px; }
+.three span { color: var(--muted); }
+.callout { margin-top: 20px; padding: 16px 20px; background: var(--accent-soft); border-radius: 12px; max-width: 70ch; }
+
+.steps { counter-reset: s; list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 16px; max-width: 760px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 16px; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); font-weight: 600; font-size: .9rem; grid-row: span 2; }
+.steps strong { font-family: var(--font-display); font-weight: 500; font-size: 1.05rem; }
+.steps span { color: var(--muted); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 56px; }
+
+/* Trainers and quiz */
+.quiz { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: grid; gap: 20px; max-width: 760px; margin-top: 16px; }
+.qhead { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; font-size: .9rem; color: var(--muted); }
+.dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.dots i { width: 18px; height: 6px; border-radius: 3px; background: var(--line); }
+.dots i.cur { background: var(--accent); }
+.dots i.ok { background: var(--good-fg); }
+.dots i.no { background: var(--warn-fg); }
+.qmain, .qend { display: grid; gap: 18px; }
+.msgbox { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: grid; gap: 10px; }
+.meta { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); overflow-wrap: anywhere; }
+.mtext { font-size: 1.1rem; overflow-wrap: anywhere; }
+.urlbar { font-family: var(--font-mono); font-size: .95rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px; padding: 10px 18px; white-space: normal; overflow-wrap: anywhere; line-height: 1.6; }
+.urlbar .dim { color: var(--muted); }
+.urlbar mark { padding: 1px 6px; border-radius: 5px; font-weight: 500; }
+.urlbar mark.ok { background: var(--good-bg); color: var(--good-fg); }
+.urlbar mark.bad { background: var(--warn-bg); color: var(--warn-fg); }
+.ask { font-family: var(--font-display); font-weight: 500; font-size: 1.1rem; }
+.qopts { display: grid; gap: 10px; }
+.qopts.row { display: flex; flex-wrap: wrap; gap: 12px; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { font: inherit; font-weight: 600; padding: 10px 20px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.btn.opt { text-align: left; font-weight: 500; }
+.qopts:not(.row) .btn.opt { width: 100%; }
+.btn.opt.mono { font-family: var(--font-mono); font-size: .95rem; overflow-wrap: anywhere; }
+.btn.opt:disabled { cursor: default; }
+.btn.opt.dim { opacity: .55; }
+.btn.opt.right { background: var(--good-bg); color: var(--good-fg); border-color: var(--good-fg); }
+.btn.opt.wrong { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-fg); }
+.fb { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px; }
+.fb .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.score { font-family: var(--font-display); font-size: 2.4rem; font-weight: 600; color: var(--accent); }
+
+/* Checklist */
+.check { display: grid; gap: 10px; margin-top: 20px; max-width: 760px; }
+.check label { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; }
+.check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); }
+.check label:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); }
+.bar { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 16px; max-width: 760px; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+.progress { margin-top: 12px; color: var(--muted); }
+
+.srcs { margin: 12px 0 0; padding-left: 1.2rem; display: grid; gap: 6px; }
+footer { border-top: 1px solid var(--line); padding-block: 32px 56px; color: var(--muted); font-size: .9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span>Безопасность в цифровой среде</span><small>5 блоков</small></div>
+    <nav class="strip" aria-label="Блоки занятия">
+      <a class="seg" href="#risks" data-id="risks" title="Разбор рисков">1<span class="l"> Риски</span></a>
+      <a class="seg" href="#tfa" data-id="tfa" title="Двухфакторная аутентификация">2<span class="l"> 2FA</span></a>
+      <a class="seg" href="#pm" data-id="pm" title="Менеджер паролей">3<span class="l"> Менеджер паролей</span></a>
+      <a class="seg" href="#links" data-id="links" title="Подозрительная ссылка">4<span class="l"> Ссылки</span></a>
+      <a class="seg" href="#quiz" data-id="quiz" title="Мини-тест на фишинг">5<span class="l"> Тест</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Практикум</p>
+        <h1>Безопасность в цифровой среде</h1>
+        <p class="lead">Базовые правила защиты данных. Разбираем фишинг и слабые пароли, включаем двухфакторную аутентификацию и настраиваем менеджер паролей.</p>
+      </div>
+      <aside class="goal" aria-labelledby="goal-h">
+        <h2 id="goal-h" class="goal-h">Результат занятия</h2>
+        <ul class="goal-list">
+          <li><b>Включён 2FA</b><span>Минимум на почте и ещё на двух важных аккаунтах.</span></li>
+          <li><b>Настроен менеджер паролей</b><span>Мастер-пароль, ключ восстановления и первые аккаунты внутри.</span></li>
+        </ul>
+        <a href="#result">Проверить себя по чек-листу</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Block 1 -->
+  <section class="blk" id="risks">
+    <div class="wrap">
+      <header class="bh">
+        <p class="eyebrow">Блок 1</p>
+        <h2>Разбор рисков</h2>
+        <p class="intro">Человеческий фактор остаётся главным путём к утечке данных: ошибка, обман или пароль, который уже где-то утёк.</p>
+      </header>
+
+      <div class="stats">
+        <div class="stat"><b>62%</b><span>взломов связаны с человеческим фактором: ошибки и обман</span></div>
+        <div class="stat"><b>16%</b><span>взломов начинаются с фишинга</span></div>
+        <div class="stat"><b>+40%</b><span>выше успех мошенничества по SMS и звонкам, чем по почте</span></div>
+      </div>
+      <p class="src">Данные отчёта Verizon DBIR 2026 за 2025 год. Источники: <a href="https://www.verizon.com/about/news/breach-industry-wide-dbir-finds">пресс-релиз Verizon</a> (показатель +40%) и <a href="https://keepnetlabs.com/blog/2026-verizon-data-breach-investigations-report">обзор Keepnet</a> (62% и 16%).</p>
+
+      <h3>Фишинг</h3>
+      <p class="text">Фишинг заставляет вас самого отдать пароль, код или деньги. Он приходит по почте, в SMS, мессенджерах и по телефону. Один признак ещё не доказывает обман, но два-три сразу означают, что пора остановиться.</p>
+      <div class="signs">
+        <div class="sign"><h4>Знакомое имя, чужой адрес</h4><p>Домен лишь похож на настоящий: лишняя буква, другой домен верхнего уровня, слово support в названии.</p></div>
+        <div class="sign"><h4>Срочность и угрозы</h4><p>Дедлайн, угроза блокировки, «последнее предупреждение». Цель в том, чтобы вы не успели подумать.</p></div>
+        <div class="sign"><h4>Безличное обращение</h4><p>«Уважаемый клиент» или «пользователь» вместо вашего имени.</p></div>
+        <div class="sign"><h4>Ссылка ведёт не туда</h4><p>Текст ссылки выглядит как знакомый адрес, а реальный адрес другой.</p></div>
+        <div class="sign"><h4>Просят пароль, код или оплату</h4><p>Настоящие сервисы не спрашивают пароль и код из SMS.</p></div>
+        <div class="sign"><h4>Неожиданное вложение</h4><p>Счёт, «документ» или архив, которых вы не ждали.</p></div>
+      </div>
+      <p class="src">Признаки по рекомендациям CISA: <a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing">Recognize and Report Phishing</a>.</p>
+
+      <h3>Тренажёр: чей это адрес</h3>
+      <p class="text">В заданиях настоящий сайт банка называется mybank.example. Для каждого адреса решите, настоящий он или подделка. После ответа подсветится та часть адреса, которая решает, чей это сайт. Задания идут в случайном порядке.</p>
+      <div id="tr-addr"></div>
+
+      <h3>Слабые пароли</h3>
+      <p class="text">Рекомендации NIST (SP 800-63B-4, 2025): длина важнее правил про спецсимволы, а менять пароль стоит после утечки, а не по расписанию.</p>
+      <div class="vs">
+        <div>
+          <span class="tag warn">Слабый</span>
+          <ul class="plain">
+            <li>Короткий: qwerty123, Ivan1998!</li>
+            <li>Один и тот же на многих сайтах</li>
+            <li>Имя, дата рождения, кличка питомца</li>
+            <li>Пароль1 → Пароль2 → Пароль3</li>
+          </ul>
+        </div>
+        <div>
+          <span class="tag good">Сильный</span>
+          <ul class="plain">
+            <li>Длинная фраза из четырёх-пяти случайных слов</li>
+            <li>Уникальный для каждого сервиса</li>
+            <li>Лежит в менеджере паролей</li>
+            <li>Меняется только после утечки</li>
+          </ul>
+        </div>
+      </div>
+      <p class="src">Примеры слабых паролей приведены для иллюстрации, не используйте их. Источник: <a href="https://pages.nist.gov/800-63-4/sp800-63b/passwords">NIST SP 800-63B-4</a>.</p>
+
+      <h3>Тренажёр: надёжный пароль</h3>
+      <p class="text">Восемь заданий про выбор и хранение паролей. Все пароли в примерах придуманы для иллюстрации, не используйте их.</p>
+      <div id="tr-pw"></div>
+    </div>
+  </section>
+
+  <!-- Block 2 -->
+  <section class="blk" id="tfa">
+    <div class="wrap">
+      <header class="bh">
+        <p class="eyebrow">Блок 2</p>
+        <h2>Двухфакторная аутентификация</h2>
+        <p class="intro">Вход требует два разных подтверждения, поэтому украденного пароля уже недостаточно. В сервисах это называют «двухэтапной проверкой», «подтверждением входа» или 2FA.</p>
+      </header>
+
+      <div class="three">
+        <div><b>Что вы знаете</b><span>Пароль или PIN-код</span></div>
+        <div><b>Что у вас есть</b><span>Телефон с приложением или аппаратный ключ</span></div>
+        <div><b>Кто вы</b><span>Отпечаток пальца или распознавание лица</span></div>
+      </div>
+      <p class="text" style="margin-top:16px">Два фактора берутся из разных групп. Два пароля подряд — это не 2FA.</p>
+
+      <h3>Как это работает</h3>
+      <div class="cols">
+        <ol class="steps" style="margin-top:0">
+          <li><strong>Вы вводите логин и пароль</strong><span>Это первый фактор: то, что вы знаете.</span></li>
+          <li><strong>Сервис просит второй фактор</strong><span>Код из приложения, нажатие в приложении сервиса, ключ доступа или аппаратный ключ.</span></li>
+          <li><strong>Вы подтверждаете вход</strong><span>Второй фактор есть только у вас: телефон, ключ или ваше лицо и отпечаток.</span></li>
+          <li><strong>Вход открывается после обоих шагов</strong><span>Если известен один пароль, этого мало.</span></li>
+        </ol>
+        <div>
+          <p class="text" style="margin-top:0">Одноразовый код из приложения-аутентификатора считается из секретного ключа и текущего времени. Ключ вы один раз добавляете при настройке, обычно по QR-коду. Код меняется примерно каждые 30 секунд и работает без интернета.</p>
+          <p class="text">Поэтому QR-код настройки и текстовый ключ под ним нельзя показывать другим: по ним можно создать такие же коды на чужом телефоне.</p>
+          <p class="callout">2FA не заменяет надёжный пароль. Они работают вместе: пароль из менеджера и второй фактор.</p>
+        </div>
+      </div>
+
+      <h3>Почему одного пароля мало</h3>
+      <p class="text">Пароль могут угадать, перехватить на поддельном сайте или найти в утёкшей базе, особенно если он повторяется на нескольких сервисах. Второй фактор остаётся у вас: телефон, ключ или отпечаток пальца. Поэтому тот, кто знает только пароль, в аккаунт не войдёт.</p>
+
+      <h3>Какой метод выбрать</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Метод</th><th>Защита от фишинга</th><th>Когда выбирать</th></tr></thead>
+          <tbody>
+            <tr><td>Ключ доступа (passkey)</td><td><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Высокая: привязан к настоящему сайту</td><td>Лучший выбор для почты и важных аккаунтов, если сервис поддерживает</td></tr>
+            <tr><td>Аппаратный ключ</td><td><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Высокая: работает только на настоящем сайте</td><td>Для самых важных аккаунтов. Хорошо иметь запасной ключ</td></tr>
+            <tr><td>Приложение-аутентификатор</td><td><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Средняя: код можно выманить на поддельном сайте</td><td>Основной вариант для большинства сервисов, работает без интернета</td></tr>
+            <tr><td>Подтверждение в приложении сервиса</td><td><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Низкая: можно нажать «Да» по ошибке или от усталости</td><td>Удобно, но не подтверждайте запросы, которых не начинали</td></tr>
+            <tr><td>SMS или звонок</td><td><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Низкая: возможны подмена SIM и перехват</td><td>Лучше, чем ничего, если других способов нет</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">NIST SP 800-63B-4 относит SMS и голосовые звонки к «ограниченным» способам (restricted) и требует, чтобы системы среднего уровня защиты предлагали хотя бы один способ, устойчивый к фишингу. Источники: <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST</a>, <a href="https://www.cisa.gov/MFA">CISA: Multifactor Authentication</a>, <a href="https://cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf">CISA: Implementing Phishing-Resistant MFA</a>.</p>
+
+      <h3>Как 2FA обходят и как не попасться</h3>
+      <div class="signs">
+        <div class="sign"><h4>Поддельный сайт передаёт код</h4><p>Вы вводите пароль и код на сайте-двойнике, а мошенник в ту же секунду использует их на настоящем. От этого защищают ключи доступа: они не сработают на чужом адресе.</p></div>
+        <div class="sign"><h4>Усталость от запросов</h4><p>Вас заваливают запросами «Это вы?» в надежде, что вы нажмёте «Да». Отклоняйте запрос, который не начинали, и меняйте пароль.</p></div>
+        <div class="sign"><h4>Подмена SIM-карты</h4><p>Мошенник переносит ваш номер на свою SIM-карту, и SMS-коды приходят ему. Тревожный сигнал: телефон внезапно остался без сети. Надёжнее перейти на приложение или ключ.</p></div>
+        <div class="sign"><h4>Просят назвать код</h4><p>«Служба безопасности» звонит и просит продиктовать код из SMS. Код называют только в форме на настоящем сайте и никому по телефону.</p></div>
+      </div>
+
+      <h3>С чего начать и что подготовить</h3>
+      <div class="cols">
+        <div>
+          <p class="text" style="margin-top:0"><strong>Защищайте аккаунты в таком порядке:</strong></p>
+          <ol class="steps">
+            <li><strong>Почта</strong><span>Через неё сбрасывают пароли от других сервисов.</span></li>
+            <li><strong>Менеджер паролей</strong><span>В нём лежит всё остальное. Включите 2FA сразу после создания хранилища.</span></li>
+            <li><strong>Банки и платёжные приложения</strong><span>Здесь прямой риск потери денег.</span></li>
+            <li><strong>Госуслуги</strong><span>В аккаунте хранятся личные данные и документы.</span></li>
+            <li><strong>Облако и аккаунт телефона</strong><span>Google, Яндекс, Apple: фото, документы, резервные копии.</span></li>
+            <li><strong>Мессенджеры и соцсети</strong><span>Через взломанный аккаунт обманывают ваших знакомых.</span></li>
+          </ol>
+        </div>
+        <div>
+          <p class="text" style="margin-top:0"><strong>Что подготовить заранее:</strong></p>
+          <ol class="steps">
+            <li><strong>Телефон с блокировкой экрана</strong><span>Приложениям-аутентификаторам нужен PIN или биометрия на устройстве.</span></li>
+            <li><strong>Актуальные почта и номер</strong><span>Они нужны для восстановления доступа. Убедитесь, что оба у вас под рукой.</span></li>
+            <li><strong>Место для резервных кодов</strong><span>Менеджер паролей или бумага в надёжном месте. Не только телефон, который можно потерять.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <h3>Где включить в популярных сервисах</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Сервис</th><th>Где включить</th><th>Что доступно</th></tr></thead>
+          <tbody>
+            <tr><td>Google</td><td>Аккаунт Google → Безопасность и вход → «Включить двухэтапную аутентификацию»</td><td>Ключ доступа, аппаратный ключ, приложение-аутентификатор, подтверждение на телефоне, резервные коды, SMS (самый уязвимый вариант)</td></tr>
+            <tr><td>Яндекс ID</td><td>Безопасность → «Способ входа» → «Пароль + Одноразовый пароль»</td><td>Одноразовые пароли в приложении «Яндекс ID». Нужны привязанный телефон и блокировка экрана на устройстве</td></tr>
+            <tr><td>Госуслуги</td><td>Профиль → Безопасность → Вход в систему → «Вход с подтверждением»</td><td>SMS, одноразовый код (TOTP) из приложения-аутентификатора, биометрия</td></tr>
+            <tr><td>VK</td><td>Настройки → Безопасность → «Двухфакторная аутентификация»</td><td>SMS, мессенджер MAX или приложение для генерации кодов</td></tr>
+            <tr><td>Telegram</td><td>Настройки → Конфиденциальность → «Облачный пароль»</td><td>Дополнительный пароль к входу по коду. Добавьте резервную почту для восстановления</td></tr>
+            <tr><td>WhatsApp</td><td>Настройки → Аккаунт → «Двухшаговая проверка» и «Ключи доступа»</td><td>Пароль или PIN к входу и ключ доступа с биометрией вместо кода</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">Названия пунктов меняются с версиями приложений: если пункта нет, поищите «безопасность» в настройках. Источники: <a href="https://support.google.com/accounts/answer/185839">справка Google</a>, <a href="https://yandex.ru/support/id/ru/authorization/twofa-on">справка Яндекс ID</a>, <a href="https://profile.ru/news/society/chto-takoe-dvuhfaktornaya-autentifikaciya-na-gosuslugah-i-kak-ona-rabotaet-1398806/amp/">Деловой журнал «Профиль» о Госуслугах</a>, <a href="https://t-j.ru/guide/2fa/">Т—Ж: инструкция по 2FA</a>, <a href="https://blog.whatsapp.com/one-billion-people-are-now-protected-with-passkeys-on-whatsapp-plus-more-account-security-features?lang=ru">блог WhatsApp</a>.</p>
+
+      <h3>Практика: включаем 2FA</h3>
+      <ol class="steps">
+        <li><strong>Выберите аккаунт</strong><span>Начните с почты: через неё сбрасывают пароли от других сервисов.</span></li>
+        <li><strong>Найдите настройки</strong><span>Откройте раздел безопасности и найдите «Двухэтапная проверка» или «Двухфакторная аутентификация».</span></li>
+        <li><strong>Выберите метод</strong><span>Ключ доступа или приложение-аутентификатор: подойдёт Google Authenticator, Microsoft Authenticator, Aegis или встроенный в менеджер паролей. SMS используйте, только если других вариантов нет. Если сервис позволяет, добавьте второй способ про запас.</span></li>
+        <li><strong>Сохраните коды и проверьте</strong><span>Резервные коды положите в менеджер паролей или распечатайте. Затем выйдите из аккаунта и войдите снова, чтобы убедиться, что всё работает.</span></li>
+      </ol>
+
+      <h3>Если телефон потерян или доступа нет</h3>
+      <div class="cols">
+        <ol class="steps" style="margin-top:0">
+          <li><strong>Войдите другим способом</strong><span>С другого устройства используйте резервный код или запасной метод.</span></li>
+          <li><strong>Закройте чужой доступ</strong><span>Завершите сеансы на потерянном устройстве и смените пароль.</span></li>
+          <li><strong>Замените способы входа</strong><span>Добавьте новый аутентификатор и удалите старый.</span></li>
+          <li><strong>Позвоните оператору</strong><span>Если телефон украден, заблокируйте SIM-карту.</span></li>
+        </ol>
+        <div>
+          <p class="text" style="margin-top:0">Меняете телефон? Сначала перенесите аккаунты в аутентификаторе на новое устройство и проверьте вход, и только потом сбрасывайте старый телефон. Некоторые приложения, например «Яндекс ID», умеют делать резервную копию аккаунтов.</p>
+          <p class="callout">Резервные коды и запасной способ входа готовят до потери телефона, а не после.</p>
+        </div>
+      </div>
+
+      <h3>Тренажёр: что делать в этой ситуации</h3>
+      <p class="text">Шесть ситуаций с вариантами действий. Варианты каждый раз перемешиваются.</p>
+      <div id="tr-2fa"></div>
+    </div>
+  </section>
+
+  <!-- Block 3 -->
+  <section class="blk" id="pm">
+    <div class="wrap">
+      <header class="bh">
+        <p class="eyebrow">Блок 3</p>
+        <h2>Менеджер паролей</h2>
+        <p class="intro">Один мастер-пароль открывает хранилище, где лежат длинные уникальные пароли ко всем сервисам.</p>
+      </header>
+
+      <div class="three">
+        <div><b>Один мастер-пароль</b><span>Вы помните только его. Он открывает всё хранилище.</span></div>
+        <div><b>Шифрование</b><span>Пароли шифруются на вашем устройстве. Сервис хранит только зашифрованную копию.</span></div>
+        <div><b>Автозаполнение и генератор</b><span>Менеджер подставляет пароль только на настоящем сайте и создаёт новые, длинные и уникальные.</span></div>
+      </div>
+      <p class="callout">Мастер-пароль — единственная точка отказа. Он длинный, уникальный, а вход в хранилище защищён 2FA.</p>
+
+      <h3>Как выбрать</h3>
+      <div class="signs">
+        <div class="sign"><h4>Шифрование «с нулевым разглашением»</h4><p>Даже сам сервис не может прочитать ваши пароли.</p></div>
+        <div class="sign"><h4>Независимый аудит</h4><p>Результаты проверок безопасности открыты для всех.</p></div>
+        <div class="sign"><h4>2FA и ключи доступа</h4><p>Второй фактор и passkeys для входа в само хранилище.</p></div>
+        <div class="sign"><h4>Все ваши устройства</h4><p>Расширение для браузера, приложение для телефона, экспорт данных.</p></div>
+      </div>
+      <p class="src">Примеры, не рейтинг: Bitwarden, Proton Pass, 1Password, KeePassXC, встроенные менеджеры браузеров и телефонов. Для первого раза подойдёт любой, главное довести настройку до конца.</p>
+
+      <h3>Практика: настраиваем менеджер</h3>
+      <ol class="steps">
+        <li><strong>Создайте хранилище</strong><span>Придумайте мастер-пароль из четырёх-пяти случайных слов и запомните его наизусть. В цифровом виде он нигде не хранится.</span></li>
+        <li><strong>Сохраните ключ восстановления</strong><span>Распечатайте его или спрячьте офлайн. Без него забытый мастер-пароль, как правило, не восстановить.</span></li>
+        <li><strong>Включите 2FA в менеджере</strong><span>Это замок на главном сейфе: защитите вход в хранилище вторым фактором.</span></li>
+        <li><strong>Перенесите первые аккаунты</strong><span>Почта, банк, соцсети: смените пароли на сгенерированные менеджером, начиная с почты.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Block 4 -->
+  <section class="blk" id="links">
+    <div class="wrap">
+      <header class="bh">
+        <p class="eyebrow">Блок 4</p>
+        <h2>Подозрительная ссылка</h2>
+        <p class="intro">Коротко: распознать, не поддаться, сообщить. Что делать до клика и что делать после него.</p>
+      </header>
+
+      <div class="cols">
+        <div>
+          <h3 style="margin-top:0">Пришла ссылка</h3>
+          <ol class="steps">
+            <li><strong>Стоп</strong><span>Не нажимайте сразу. Срочность и угрозы — главный приём мошенников.</span></li>
+            <li><strong>Проверьте отправителя</strong><span>Адрес, домен, обращение. Лучше связаться другим способом: позвонить или написать в чат.</span></li>
+            <li><strong>Посмотрите адрес ссылки</strong><span>Наведите курсор или удерживайте ссылку: настоящий адрес может отличаться от текста.</span></li>
+            <li><strong>Зайдите сами</strong><span>Откройте сайт или приложение вручную, а не по ссылке из сообщения.</span></li>
+            <li><strong>Сообщите</strong><span>Отметьте как спам или фишинг, предупредите администратора или поддержку.</span></li>
+          </ol>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Уже нажали или ввели данные</h3>
+          <ol class="steps">
+            <li><strong>Смените пароль</strong><span>Откройте настоящий сайт вручную. Если пароль повторялся, смените его везде.</span></li>
+            <li><strong>Проверьте 2FA и сеансы</strong><span>Убедитесь, что 2FA включён, и завершите сеансы на всех устройствах.</span></li>
+            <li><strong>Позвоните в банк</strong><span>Если вводили данные карты или код из SMS, сразу заблокируйте карту.</span></li>
+            <li><strong>Сообщите</strong><span>Администратору или в поддержку: так остановят атаку на других. Если открыли файл, отключите устройство от интернета.</span></li>
+          </ol>
+        </div>
+      </div>
+      <p class="callout">Не бойтесь признаться. Фишинг ловит и опытных людей, а скорость реакции решает, насколько велик ущерб.</p>
+    </div>
+  </section>
+
+  <!-- Block 5 -->
+  <section class="blk" id="quiz">
+    <div class="wrap">
+      <header class="bh">
+        <p class="eyebrow">Блок 5</p>
+        <h2>Мини-тест на фишинг</h2>
+        <p class="intro">Двенадцать сообщений, и в каждом нужно решить, фишинг это или нет. Среди них есть настоящие, и это сделано намеренно: цель в том, чтобы замечать признаки, а не подозревать всё подряд. Порядок сообщений каждый раз случайный.</p>
+      </header>
+      <div id="tr-phish"></div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section class="blk" id="result">
+    <div class="wrap">
+      <header class="bh">
+        <p class="eyebrow">Итоги</p>
+        <h2>Проверьте результат</h2>
+        <p class="intro">Отметьте то, что уже сделано. Остальное можно закончить дома: ключевые шаги это 2FA на почте и менеджер паролей.</p>
+      </header>
+      <div class="check" id="check">
+        <label><input type="checkbox" id="c1"><span>2FA включён на почте и ещё на двух аккаунтах</span></label>
+        <label><input type="checkbox" id="c2"><span>Резервные коды и ключ восстановления сохранены</span></label>
+        <label><input type="checkbox" id="c3"><span>Менеджер паролей настроен и защищён 2FA</span></label>
+        <label><input type="checkbox" id="c4"><span>Знаю, что делать с подозрительной ссылкой</span></label>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="bari"></i></div>
+      <p class="progress" id="prog" aria-live="polite"></p>
+      <p class="src">Отметки сохраняются только в этом браузере. Дальше: переносите в менеджер по пять аккаунтов в день, и за неделю вы охватите всё важное.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Источники</strong>. Рекомендации и данные актуальны на 1 декабря 2026 года. Пункты меню в сервисах могут меняться.</p>
+    <ul class="srcs">
+      <li><a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing">CISA: Recognize and Report Phishing</a></li>
+      <li><a href="https://www.cisa.gov/MFA">CISA: Multifactor Authentication</a></li>
+      <li><a href="https://cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf">CISA: Implementing Phishing-Resistant MFA</a></li>
+      <li><a href="https://pages.nist.gov/800-63-4/sp800-63b/passwords">NIST SP 800-63B-4: Passwords</a></li>
+      <li><a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST SP 800-63B-4: Authenticators</a></li>
+      <li><a href="https://www.verizon.com/about/news/breach-industry-wide-dbir-finds">Verizon: DBIR 2026, пресс-релиз</a></li>
+      <li><a href="https://keepnetlabs.com/blog/2026-verizon-data-breach-investigations-report">Keepnet: обзор Verizon DBIR 2026</a></li>
+      <li><a href="https://support.google.com/accounts/answer/185839">Справка Google: 2-Step Verification</a></li>
+      <li><a href="https://yandex.ru/support/id/ru/authorization/twofa-on">Справка Яндекс ID: одноразовые пароли</a></li>
+      <li><a href="https://profile.ru/news/society/chto-takoe-dvuhfaktornaya-autentifikaciya-na-gosuslugah-i-kak-ona-rabotaet-1398806/amp/">Деловой журнал «Профиль»: 2FA на Госуслугах</a></li>
+      <li><a href="https://t-j.ru/guide/2fa/">Т—Ж: инструкция по двухфакторной аутентификации</a></li>
+      <li><a href="https://blog.whatsapp.com/one-billion-people-are-now-protected-with-passkeys-on-whatsapp-plus-more-account-security-features?lang=ru">Блог WhatsApp: ключи доступа и двухшаговая проверка</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  function $(s) { return document.querySelector(s); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function shuffle(a) {
+    var b = a.slice(), i, j, t;
+    for (i = b.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      t = b[i]; b[i] = b[j]; b[j] = t;
+    }
+    return b;
+  }
+
+  /* ---- Strip: highlight the block in view ---- */
+  var segs = Array.prototype.slice.call(document.querySelectorAll('.seg'));
+  function setCurrent(id) {
+    segs.forEach(function (a) {
+      if (a.getAttribute('data-id') === id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) setCurrent(e.target.id); });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    ['risks', 'tfa', 'pm', 'links', 'quiz'].forEach(function (id) {
+      var s = document.getElementById(id);
+      if (s) io.observe(s);
+    });
+  }
+
+  /* ---- Address bar drawing: state is null (plain), 'ok' or 'bad' ---- */
+  function drawUrl(bar, urlStr, state) {
+    var u;
+    try { u = new URL(urlStr); } catch (e) { bar.textContent = urlStr; return; }
+    var parts = u.hostname.split('.');
+    var dom = parts.slice(-2).join('.');
+    var sub = parts.slice(0, -2).join('.');
+    var dim = state ? 'dim' : null;
+    bar.textContent = '';
+    function add(txt, cls, tag) { bar.appendChild(el(tag || 'span', cls, txt)); }
+    add(u.protocol + '//', dim);
+    if (u.username) add(u.username + '@', dim);
+    if (sub) add(sub + '.', dim);
+    if (state) add(dom, state, 'mark'); else add(dom);
+    add(u.pathname + u.search, dim);
+  }
+
+  /* ---- One component for every trainer and the quiz ---- */
+  function makeTrainer(mountId, cfg) {
+    var root = document.getElementById(mountId);
+    if (!root) return;
+    root.className = 'quiz';
+
+    var head = el('div', 'qhead'), count = el('span'), dots = el('div', 'dots');
+    dots.setAttribute('aria-hidden', 'true');
+    head.appendChild(count); head.appendChild(dots);
+
+    var main = el('div', 'qmain');
+    var box = el('div', 'msgbox'), meta = el('p', 'meta'), text = el('p', 'mtext'), bar = el('div', 'urlbar');
+    box.appendChild(meta); box.appendChild(text); box.appendChild(bar);
+    var ask = el('p', 'ask');
+    var opts = el('div', 'qopts' + (cfg.row ? ' row' : ''));
+    var fb = el('div', 'fb');
+    fb.hidden = true;
+    fb.setAttribute('aria-live', 'polite');
+    var frow = el('div', 'row'), tag = el('span', 'tag'), label = el('strong');
+    frow.appendChild(tag); frow.appendChild(label);
+    var why = el('ul', 'plain');
+    var nb = el('div', 'btns'), next = el('button', 'btn primary');
+    next.type = 'button';
+    nb.appendChild(next);
+    fb.appendChild(frow); fb.appendChild(why); fb.appendChild(nb);
+    main.appendChild(box); main.appendChild(ask); main.appendChild(opts); main.appendChild(fb);
+
+    var end = el('div', 'qend');
+    end.hidden = true;
+    var score = el('p', 'score'), adv = el('p', 'text'), eb = el('div', 'btns');
+    var again = el('button', 'btn primary', 'Пройти ещё раз');
+    again.type = 'button';
+    eb.appendChild(again);
+    end.appendChild(score); end.appendChild(adv); end.appendChild(eb);
+
+    root.appendChild(head); root.appendChild(main); root.appendChild(end);
+
+    var st;
+    function start() { st = { items: shuffle(cfg.items), i: 0, score: 0, done: false, results: [] }; }
+
+    function drawDots() {
+      dots.textContent = '';
+      st.items.forEach(function (_, k) {
+        var c = '';
+        if (k < st.results.length) c = st.results[k] ? 'ok' : 'no';
+        else if (k === st.i) c = 'cur';
+        dots.appendChild(el('i', c));
+      });
+    }
+
+    function focusSoft(node) {
+      try { node.focus({ preventScroll: true }); } catch (e) { node.focus(); }
+    }
+
+    function render(userMove) {
+      drawDots();
+      var total = st.items.length;
+      if (st.i >= total) {
+        main.hidden = true; end.hidden = false;
+        count.textContent = cfg.doneText;
+        score.textContent = st.score + ' из ' + total;
+        adv.textContent = cfg.advice(st.score, total);
+        if (userMove) focusSoft(again);
+        return;
+      }
+      main.hidden = false; end.hidden = true;
+      var it = st.items[st.i];
+      count.textContent = cfg.noun + ' ' + (st.i + 1) + ' из ' + total;
+      meta.textContent = it.meta || ''; meta.hidden = !it.meta;
+      text.textContent = it.text || ''; text.hidden = !it.text;
+      bar.hidden = !it.url;
+      if (it.url) drawUrl(bar, it.url, null);
+      box.hidden = !(it.meta || it.text || it.url);
+      ask.textContent = it.ask || cfg.ask;
+      opts.textContent = '';
+      var idx = it.opts.map(function (_, k) { return k; });
+      if (!it.fixed) idx = shuffle(idx);
+      idx.forEach(function (k) {
+        var b = el('button', 'btn opt' + (it.mono ? ' mono' : ''), it.opts[k]);
+        b.type = 'button';
+        b.setAttribute('data-k', String(k));
+        b.addEventListener('click', function () { answer(k); });
+        opts.appendChild(b);
+      });
+      fb.hidden = true;
+      st.done = false;
+      if (userMove && opts.firstChild) focusSoft(opts.firstChild);
+    }
+
+    function answer(k) {
+      if (st.done) return;
+      st.done = true;
+      var it = st.items[st.i];
+      var ok = k === it.correct;
+      if (ok) st.score++;
+      st.results.push(ok);
+      drawDots();
+      Array.prototype.forEach.call(opts.children, function (b) {
+        var bk = +b.getAttribute('data-k');
+        b.disabled = true;
+        if (bk === it.correct) b.classList.add('right');
+        else if (bk === k) b.classList.add('wrong');
+        else b.classList.add('dim');
+      });
+      if (it.url) drawUrl(bar, it.url, it.real ? 'ok' : 'bad');
+      tag.textContent = ok ? 'Верно' : 'Неверно';
+      tag.className = 'tag ' + (ok ? 'good' : 'warn');
+      label.textContent = it.label;
+      why.textContent = '';
+      it.why.forEach(function (w) { why.appendChild(el('li', null, w)); });
+      next.textContent = st.i === st.items.length - 1 ? 'Показать результат' : cfg.next;
+      fb.hidden = false;
+      next.focus();
+    }
+
+    next.addEventListener('click', function () { st.i++; render(true); });
+    again.addEventListener('click', function () { start(); render(true); });
+    start();
+    render(false);
+  }
+
+  function advice(good, mid, low) {
+    return function (s, n) { return s === n ? good : (s >= Math.ceil(n * 0.7) ? mid : low); };
+  }
+
+  /* ---- Item builders ---- */
+  var BIN = ['Это фишинг', 'Это настоящее сообщение'];
+  function msg(meta, text, phish, label, why) {
+    return { meta: meta, text: text, opts: BIN, correct: phish ? 0 : 1, fixed: true, label: label, why: why };
+  }
+  var ADDR = ['Настоящий адрес', 'Подделка'];
+  function addr(url, real, why) {
+    return { url: url, real: real, opts: ADDR, correct: real ? 0 : 1, fixed: true, label: real ? 'Настоящий адрес' : 'Подделка', why: [why] };
+  }
+  function mc(ask, text, opts, correct, label, why, mono) {
+    return { ask: ask, text: text, opts: opts, correct: correct, label: label, why: why, mono: !!mono };
+  }
+
+  /* ---- Trainer 1: addresses ---- */
+  makeTrainer('tr-addr', {
+    noun: 'Адрес', ask: 'Это настоящий адрес банка?', next: 'Следующий адрес', row: true,
+    doneText: 'Тренажёр пройден',
+    advice: advice(
+      'Без ошибок. Привычка читать домен с конца, до первой косой черты, защищает от большинства подделок.',
+      'Хороший результат. Вернитесь к адресам, где ошиблись, и найдите в каждом домен: он стоит перед первой косой чертой, справа налево.',
+      'Подделки специально похожи на настоящие адреса. Пройдите тренажёр ещё раз и каждый раз сначала ищите домен: последние две части перед первой косой чертой.'),
+    items: [
+      addr('https://online.mybank.example/login', true, 'Домен mybank.example. Слово online стоит перед ним и обозначает раздел внутри настоящего сайта банка.'),
+      addr('https://mybank.example.login-check.help/secure', false, 'Домен читают с конца, до первой косой черты: login-check.help. Имя банка в начале ничего не значит, это поддомен чужого сайта.'),
+      addr('https://mybank-support.help/verify', false, 'Домен mybank-support.help это совсем другой сайт. Похожее имя и слово support не делают его сайтом банка.'),
+      addr('https://mybank.example@go-pay.top/', false, 'Всё до знака @ только имя пользователя. Браузер откроет go-pay.top, а красивое имя банка нужно для отвода глаз.'),
+      addr('https://mybank.example/cards', true, 'Домен mybank.example, дальше обычный путь внутри сайта.'),
+      addr('https://rnybank.example/login', false, 'Буквы r и n рядом похожи на m. Читайте адрес по буквам: rnybank это не mybank.'),
+      addr('https://mybank.example.top/login', false, 'Настоящий адрес заканчивается на .example, а здесь после него стоит ещё .top. Домен читают с конца, и example.top это другой сайт.'),
+      addr('https://mybank.example/support?ref=sms', true, 'Всё после знака ? только параметры страницы. Домен остался mybank.example.'),
+      addr('https://mybank.example.pay-secure.ru/card', false, 'Домен pay-secure.ru. Всё, что стоит перед ним, включая mybank.example, только поддомены чужого сайта.'),
+      addr('https://help.mybank.example/faq', true, 'Домен mybank.example, а help это раздел поддержки внутри настоящего сайта.')
+    ]
+  });
+
+  /* ---- Trainer 2: passwords ---- */
+  makeTrainer('tr-pw', {
+    noun: 'Задание', ask: 'Какой пароль надёжнее?', next: 'Следующее задание',
+    doneText: 'Тренажёр пройден',
+    advice: advice(
+      'Без ошибок. Длинная случайная фраза, уникальный пароль для каждого сайта и менеджер паролей: этого достаточно для основы.',
+      'Хороший результат. Главное запомнить: пароль должен быть длинным, случайным и уникальным.',
+      'Пароли подбирают по словарям, личным данным и популярным шаблонам. Пройдите тренажёр ещё раз и каждый раз спрашивайте себя: можно ли угадать этот пароль, зная автора.'),
+    items: [
+      mc(null, null, ['Ivan1998!', 'лодка-жираф-ветер-сыр-луна'], 1, 'Надёжнее вторая фраза',
+        ['Имя и год рождения угадываются первыми. Знак в конце ничего не меняет.', 'Пять случайных слов длиннее, и их проще запомнить.'], true),
+      mc(null, null, ['P@ssw0rd', 'кактус-ручей-снег-карта'], 1, 'Надёжнее вторая фраза',
+        ['Замена букв на похожие знаки известна всем. Такие пароли подбирают по словарям одними из первых.', 'Четыре случайных слова длиннее и ни с чем не связаны.'], true),
+      mc(null, null, ['qwerty123456', 'Kd7#mQ2$'], 1, 'Надёжнее второй пароль',
+        ['Длина не помогает, если пароль в списках популярных. qwerty123456 проверяют в первые секунды подбора.', 'Случайный набор знаков по словарю не угадать. Ещё лучше длинная случайная фраза.'], true),
+      mc(null, null, ['Barsik2015', 'угол-пират-соль-дождь-рельс'], 1, 'Надёжнее вторая фраза',
+        ['Кличка питомца и год это личные данные, их часто можно найти в соцсетях.', 'Слова, выбранные случайно, не связаны с вами.'], true),
+      mc(null, null, ['быть или не быть', 'окно-коньки-ртуть-нота-финик'], 1, 'Надёжнее вторая фраза',
+        ['Известные цитаты, строки из песен и стихов есть в словарях для подбора.', 'Случайные слова словари не знают. Ещё лучше, если слова выбирает генератор менеджера паролей.'], true),
+      mc('Как поступить с паролями?', null, ['Один длинный пароль для всех сайтов', 'Свой уникальный пароль для каждого сайта'], 1, 'Уникальный пароль для каждого сайта',
+        ['Если один сайт потеряет пароли при утечке, злоумышленники попробуют тот же пароль на других сайтах.', 'Запоминать все пароли не нужно: это делает менеджер паролей.']),
+      mc('Когда менять надёжный уникальный пароль?', null, ['Раз в месяц по расписанию', 'Когда есть признаки утечки или взлома', 'Никогда, даже после утечки'], 1, 'После утечки или подозрительного входа',
+        ['NIST советует не требовать смену пароля по расписанию: люди начинают выбирать всё более простые варианты.', 'Менять нужно после утечки, подозрительного входа или если пароль мог попасть не в те руки.']),
+      mc('Где хранить пароли?', null, ['В заметках телефона', 'В менеджере паролей', 'На стикере у монитора'], 1, 'В менеджере паролей',
+        ['Заметки и стикеры доступны любому, кто получит телефон или увидит монитор.', 'Менеджер шифрует хранилище и подставляет пароль только на настоящем сайте.'])
+    ]
+  });
+
+  /* ---- Trainer 3: 2FA situations ---- */
+  makeTrainer('tr-2fa', {
+    noun: 'Ситуация', ask: 'Что вы сделаете?', next: 'Следующая ситуация',
+    doneText: 'Тренажёр пройден',
+    advice: advice(
+      'Без ошибок. Правило для любой ситуации: подтверждение входа даёте только тогда, когда вход начали вы.',
+      'Хороший результат. Вернитесь к ситуациям, где ошиблись: чаще всего подводят просьба продиктовать код и запрос на подтверждение, которого вы не начинали.',
+      'Мошенники давят на срочность и доверие. Пройдите тренажёр ещё раз и повторяйте правило: код и подтверждение даёте только на вход, который начали сами.'),
+    items: [
+      mc(null, 'Ночью приходит уведомление «Подтвердить вход в аккаунт?». В аккаунт вы не входили. Через минуту приходит ещё одно, потом ещё.',
+        ['Нажму «Да», чтобы уведомления прекратились', 'Нажму «Нет» и сменю пароль', 'Проигнорирую и лягу спать'], 1, 'Отклонить и сменить пароль',
+        ['Это похоже на атаку «усталость от запросов»: кто-то уже знает ваш пароль и ждёт, пока вы нажмёте «Да».', 'Отклоните запросы, смените пароль и завершите чужие сеансы. Если сервис позволяет, перейдите на ключ доступа или приложение с кодом.']),
+      mc(null, 'Звонит «служба безопасности банка». Говорят, что с карты пытаются снять деньги, и просят продиктовать код из SMS, чтобы отменить операцию.',
+        ['Продиктую: они же из банка', 'Положу трубку и позвоню в банк по номеру с карты', 'Попрошу назвать мои данные, и если назовут верно, продиктую код'], 1, 'Положить трубку и позвонить самому',
+        ['Код из SMS это и есть ваш второй фактор. Тот, кто его знает, может войти в аккаунт или подтвердить платёж.', 'Мошенники часто знают часть ваших данных, поэтому верные данные ничего не доказывают. Звоните в банк сами по номеру с карты или из приложения.']),
+      mc(null, 'Телефон внезапно остался без сети, хотя рядом хорошая связь. Через час приходят письма о смене пароля и о входе в ваши аккаунты.',
+        ['Подожду, связь сама восстановится', 'Срочно свяжусь с оператором и сменю пароли', 'Включу и выключу режим полёта'], 1, 'Возможна подмена SIM',
+        ['Так выглядит подмена SIM-карты: номер перенесён на чужую SIM, и SMS-коды получает мошенник.', 'Позвоните оператору с другого телефона, заблокируйте SIM, смените пароли и перейдите с SMS на приложение или ключ.']),
+      mc(null, 'Из письма вы попали на сайт «банка». После пароля он просит ввести код из вашего приложения-аутентификатора.',
+        ['Введу код: проверкой занимается сам банк', 'Закрою страницу и открою сайт банка вручную', 'Введу код, а пароль поменяю потом'], 1, 'Закрыть страницу и зайти вручную',
+        ['Поддельный сайт передаёт пароль и код настоящему сайту в ту же секунду, и вход выполняет мошенник.', 'От такого обмана защищают ключи доступа: на чужом адресе они не сработают. Пока их нет, заходите на важные сайты только вручную.']),
+      mc(null, 'Вы покупаете новый телефон. На старом стоит приложение-аутентификатор, и старый телефон вы собираетесь сдать.',
+        ['Сдам старый, коды потом восстановлю', 'Сначала перенесу аккаунты на новый телефон, потом сброшу старый', 'Сброшу старый, всё как-нибудь восстановится'], 1, 'Сначала перенос, потом сброс',
+        ['Коды хранятся в приложении на старом телефоне. После сброса они пропадут.', 'Перенесите аккаунты или сделайте резервную копию (так умеют не все приложения), проверьте вход с нового телефона и только потом сбрасывайте старый. Резервные коды держите под рукой.']),
+      mc('Что выберете для почты?', 'Сервис предлагает на выбор три способа второго фактора.',
+        ['SMS-код: проще всего', 'Приложение-аутентификатор', 'Ключ доступа'], 2, 'Лучше всего ключ доступа',
+        ['Ключ доступа привязан к настоящему сайту, его нельзя выманить на поддельной странице.', 'Приложение надёжнее SMS, но код всё же можно ввести на поддельном сайте. SMS подходит, только если других способов нет. Добавьте и запасной способ на случай потери телефона.'])
+    ]
+  });
+
+  /* ---- Quiz: phishing messages ---- */
+  makeTrainer('tr-phish', {
+    noun: 'Сообщение', ask: 'Фишинг или настоящее сообщение?', next: 'Следующее сообщение', row: true,
+    doneText: 'Тест пройден',
+    advice: advice(
+      'Отличный результат. Главное правило остаётся прежним: срочность это повод остановиться, а в сервис нужно заходить самому.',
+      'Хороший результат. Вернитесь к сообщениям, где ошиблись: чаще всего подводят настоящие уведомления, похожие на фишинг, и фишинг, который выглядит как уведомление.',
+      'Фишинг специально похож на настоящие сообщения, поэтому ошибаться нормально. Пройдите тест ещё раз и в каждом сообщении ищите срочность, чужой адрес и просьбу назвать код.'),
+    items: [
+      msg('SMS · неизвестный номер',
+        'Ваша посылка задержана на таможне. Оплатите доставку 49 ₽ в течение 2 часов: pochta-dostavka24.top/pay', true, 'Фишинг',
+        ['Срочность: два часа, чтобы вы не успели подумать.', 'Адрес ссылки это случайный домен, а не сайт службы доставки.', 'Цель не 49 ₽, а данные вашей банковской карты.']),
+      msg('Письмо · От: Служба безопасности <support@acc-secure-login.help>',
+        'Уважаемый пользователь! Мы заметили подозрительный вход в ваш аккаунт. Подтвердите личность в течение 2 часов, иначе доступ будет закрыт. [ Подтвердить аккаунт ]', true, 'Фишинг',
+        ['Безличное обращение «Уважаемый пользователь».', 'Адрес отправителя это чужой домен, а не сервис.', 'Угроза блокировки и срок давят на эмоции.']),
+      msg('SMS · служебный номер сервиса · вы только что сами входили в аккаунт',
+        'Код для входа: 482913. Никому не сообщайте этот код.', false, 'Не фишинг',
+        ['Вы сами начали вход, поэтому код пришёл вовремя.', 'В сообщении нет ссылки и не просят ничего открывать.', 'Если вход начинали не вы, кто-то знает ваш пароль: смените его. Код из SMS не называют никому.']),
+      msg('Мессенджер · «Иван Петров (директор)» · новый номер',
+        'Это Иван Петров. Я на совещании, говорить не могу. Срочно купи 5 подарочных карт и пришли мне коды. Потом верну деньги.', true, 'Фишинг',
+        ['«Начальник» пишет с нового номера: проверьте другим каналом, например позвоните по известному номеру.', 'Срочность и «не могу говорить» нужны, чтобы вам не перезвонили.', 'Просят коды подарочных карт: деньги назад не вернуть.']),
+      msg('Письмо от сервиса, в котором вы зарегистрированы',
+        'Новый вход в ваш аккаунт: ноутбук с Windows, сегодня в 09:41. Если это были вы, ничего делать не нужно. Если нет, откройте приложение сами и смените пароль.', false, 'Скорее настоящее',
+        ['Нет ссылок и вложений, нажимать нечего.', 'Сообщение не давит срочностью и не просит данные.', 'Отправителя по тексту не проверить, поэтому «скорее»: сомневаетесь, откройте сервис сами и посмотрите список устройств.']),
+      msg('Письмо · От: Анна Соколова <a.sokolova@docs-share-portal.top>',
+        'Привет! Поделилась с тобой файлом «Зарплаты_2026.xlsx». Открой по ссылке и войди в свой аккаунт, чтобы посмотреть: docs-share-portal.top/view', true, 'Фишинг',
+        ['Приманка: файл с чужими зарплатами вызывает любопытство.', 'Ссылка ведёт на незнакомый домен, а не на сервис, которым вы пользуетесь с коллегами.', 'Просят войти в аккаунт на этой странице: так крадут пароли. Спросите Анну в рабочем чате, отправляла ли она файл.']),
+      msg('Звонок · номер на экране похож на номер банка',
+        'Здравствуйте, это служба безопасности банка. По вашей карте идёт подозрительная операция. Чтобы сохранить деньги, назовите код из SMS и переведите средства на безопасный счёт.', true, 'Фишинг',
+        ['Номер на экране можно подделать, поэтому он ничего не доказывает.', 'Настоящий банк не просит назвать код из SMS и не предлагает «безопасный счёт».', 'Положите трубку и сами позвоните по номеру на обороте карты.']),
+      msg('QR-код на наклейке на паркомате, приклеенной поверх таблички',
+        'Оплата парковки без комиссии: отсканируйте QR-код.', true, 'Фишинг',
+        ['Наклейку мог приклеить кто угодно, и она закрывает настоящую табличку.', 'QR-код скрывает адрес. Прочитайте адрес на экране до того, как открывать страницу.', 'Платите через терминал или официальное приложение города.']),
+      msg('Письмо от банка · вы только что сами нажали «Забыли пароль» на сайте банка',
+        'Вы запросили сброс пароля. Чтобы задать новый, перейдите на mybank.example/reset. Если это были не вы, ничего не делайте: ваш пароль останется прежним.', false, 'Скорее настоящее',
+        ['Вы сами начали сброс, поэтому письмо пришло вовремя.', 'Адрес mybank.example совпадает с настоящим сайтом банка, угроз и сроков нет.', 'Если вы ничего не запрашивали, не нажимайте, а зайдите в аккаунт сами. Ещё надёжнее ввести адрес сайта вручную.']),
+      msg('Мессенджер · незнакомый аккаунт «HR Мария»',
+        'Подработка для студентов: 5000 ₽ в день, достаточно ставить лайки. Пришлите фото паспорта и номер карты, чтобы мы оформили выплату.', true, 'Фишинг',
+        ['Слишком большая оплата за простую работу.', 'Паспорт и данные карты просят ещё до начала работы.', 'Настоящий работодатель не набирает людей случайными сообщениями. Проверьте компанию на её официальном сайте.']),
+      msg('SMS от магазина, где вы вчера оформили заказ с доставкой',
+        'Курьер привезёт ваш заказ сегодня с 14:00 до 16:00. Телефон курьера в приложении магазина.', false, 'Скорее настоящее',
+        ['Вы действительно ждёте заказ.', 'Нет ссылки, не просят оплату или код.', 'Подробности можно посмотреть в приложении магазина, открытом самостоятельно.']),
+      msg('Письмо · От: Деканат <dekanat@lk-stipendiya.help>',
+        'Ваша стипендия заблокирована. Подтвердите данные карты в личном кабинете до конца дня: lk-stipendiya.help/login', true, 'Фишинг',
+        ['Чужой домен вместо сайта университета.', 'Блокировка и срок «до конца дня» давят на эмоции.', 'Просят данные карты. Уточните в самом деканате или зайдите в личный кабинет, открыв его вручную.'])
+    ]
+  });
+
+  /* ---- Checklist (per-viewer, optional storage) ---- */
+  var KEY = 'digsec-checklist';
+  var boxes = ['c1', 'c2', 'c3', 'c4'].map(function (id) { return document.getElementById(id); });
+  function updateProgress() {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    $('#bari').style.width = (n / boxes.length * 100) + '%';
+    $('#prog').textContent = n === boxes.length
+      ? 'Всё отмечено: результат занятия достигнут.'
+      : 'Отмечено ' + n + ' из ' + boxes.length;
+  }
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+    boxes.forEach(function (b, i) { b.checked = !!saved[i]; });
+  } catch (e) {}
+  boxes.forEach(function (b) {
+    b.addEventListener('change', function () {
+      updateProgress();
+      try { localStorage.setItem(KEY, JSON.stringify(boxes.map(function (x) { return x.checked; }))); } catch (e) {}
+    });
+  });
+  updateProgress();
+})();
+</script>
