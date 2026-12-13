@@ -305,6 +305,131 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 56px; color: var
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ===== Promo video (animated, no external files) ===== */
+.promo { padding-block: 8px 56px; }
+.promo-head { display: grid; gap: 8px; margin-bottom: 20px; }
+.promo-head h2 { font-size: clamp(1.4rem, 3.2vw, 1.9rem); }
+.promo-box { max-width: 900px; }
+.stage {
+  --u: 1cqw;
+  --t1: max(24px, calc(var(--u) * 5.2));
+  --t2: max(15px, calc(var(--u) * 2.7));
+  --t3: max(12px, calc(var(--u) * 1.8));
+  --s-fg: #F1F7F9; --s-mut: #B4C9D2; --s-acc: #62C7D4;
+  --s-warn-bg: #3A2B0C; --s-warn: #F5C86A; --s-good-bg: #12331F; --s-good: #7FD6A0;
+  position: relative; container-type: inline-size; overflow: hidden;
+  aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid var(--line);
+  background: radial-gradient(120% 90% at 18% 0%, #0E4A56 0%, #0A2A33 46%, #0B151C 100%);
+  color: var(--s-fg); font-family: var(--font-body); cursor: pointer;
+  user-select: none; -webkit-user-select: none;
+}
+@media (max-width: 640px) { .stage { aspect-ratio: 4 / 5; --u: 1.7cqw; } }
+@media (max-width: 400px) { .stage { aspect-ratio: 2 / 3; } .scene { gap: calc(var(--u) * 1.3); padding-block: calc(var(--u) * 2.5); } }
+.scene {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: calc(var(--u) * 2); padding: calc(var(--u) * 4) calc(var(--u) * 5); text-align: center;
+  opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s;
+}
+.scene.on { opacity: 1; visibility: visible; }
+.scene .k { font-size: var(--t3); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--s-acc); }
+.scene .big { font-family: var(--font-display); font-weight: 600; font-size: var(--t1); line-height: 1.12; max-width: 17em; text-wrap: balance; }
+.scene .mid { font-family: var(--font-display); font-weight: 600; font-size: var(--t2); line-height: 1.25; max-width: 24em; text-wrap: balance; }
+.scene .sub { font-size: var(--t2); color: var(--s-mut); line-height: 1.35; max-width: 28em; text-wrap: balance; }
+.scene em { font-style: normal; color: var(--s-acc); }
+.in { opacity: 0; }
+.scene.on .in { animation: p-rise .6s var(--d, 0s) both cubic-bezier(.2, .7, .2, 1); }
+@keyframes p-rise { from { opacity: 0; transform: translateY(calc(var(--u) * 2)); } to { opacity: 1; transform: none; } }
+@keyframes p-pop { 0% { opacity: 0; transform: scale(.6); } 70% { opacity: 1; transform: scale(1.06); } 100% { opacity: 1; transform: none; } }
+@keyframes p-out { from { opacity: 1; } to { opacity: 0; } }
+.stack { display: grid; justify-items: center; }
+.stack > * { grid-area: 1 / 1; }
+.scene.on .out { animation: p-out .4s var(--d, 0s) both; }
+
+/* Scene 0: lock */
+.lock { width: calc(var(--u) * 12); min-width: 64px; }
+.lock .sh, .lock .bd { transition: none; }
+.scene.on .lock .sh { animation: p-unlock .6s 1.6s both ease-in-out, p-warn-stroke .4s 1.6s both; }
+.scene.on .lock .bd { animation: p-warn-fill .4s 1.6s both; }
+@keyframes p-unlock { to { transform: translate(0, -7px) rotate(-18deg); } }
+@keyframes p-warn-stroke { to { stroke: #F5C86A; } }
+@keyframes p-warn-fill { to { fill: #F5C86A; } }
+.lock .sh { transform-box: fill-box; transform-origin: 100% 100%; }
+
+/* Scene 1: phishing */
+.sms { background: #F4F8FA; color: #0F1F2A; border-radius: calc(var(--u) * 1.6); padding: calc(var(--u) * 1.8) calc(var(--u) * 2.4); text-align: left; max-width: 30em; box-shadow: 0 8px 28px rgba(0, 0, 0, .35); }
+.sms small { display: block; font-size: var(--t3); color: #455866; margin-bottom: 4px; }
+.sms p { font-size: var(--t2); line-height: 1.35; }
+.sms .lnk { font-family: var(--font-mono); font-size: .88em; color: #B3261E; text-decoration: underline; overflow-wrap: anywhere; }
+.scene.on .sms .lnk { animation: p-blink 1s 2.2s 3 both; }
+@keyframes p-blink { 50% { background: #FBD5D2; } }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * 1.2); }
+.chip { font-size: var(--t3); font-weight: 600; padding: .45em 1em; border-radius: 999px; background: var(--s-warn-bg); color: var(--s-warn); border: 1px solid var(--s-warn); }
+.chip.good { background: var(--s-good-bg); color: var(--s-good); border-color: var(--s-good); }
+.chip.acc { background: rgba(98, 199, 212, .14); color: var(--s-acc); border-color: var(--s-acc); }
+.scene.on .chip.in { animation: p-pop .5s var(--d, 0s) both; }
+
+/* Scene 2: passwords */
+.rows { display: grid; gap: calc(var(--u) * 1.1); width: min(100%, 26em); }
+.row { display: grid; grid-template-columns: 5.5em 1fr; align-items: center; gap: calc(var(--u) * 1.5); text-align: left; font-size: var(--t2); }
+.row > span:first-child { color: var(--s-mut); }
+.val { display: grid; }
+.val > * { grid-area: 1 / 1; font-family: var(--font-mono); font-size: var(--t3); padding: .55em .9em; border-radius: 10px; border: 1px solid; }
+.val .bad { background: var(--s-warn-bg); color: var(--s-warn); border-color: var(--s-warn); }
+.val .ok { background: var(--s-good-bg); color: var(--s-good); border-color: var(--s-good); }
+
+/* Scene 3: 2FA */
+.flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: calc(var(--u) * 1.4); }
+.flow .arr { color: var(--s-acc); font-size: var(--t2); font-weight: 600; }
+.code { display: inline-flex; align-items: center; gap: calc(var(--u) * 1.6); background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .18); border-radius: 14px; padding: calc(var(--u) * 1.2) calc(var(--u) * 2.2); }
+.code b { font-family: var(--font-mono); font-size: var(--t1); letter-spacing: .12em; font-weight: 500; }
+.code span { font-size: var(--t3); color: var(--s-mut); text-align: left; }
+@media (max-width: 640px) {
+  .flow { gap: calc(var(--u) * 1.2); }
+  .code { flex-direction: column; gap: calc(var(--u) * .8); padding: calc(var(--u) * 1.4) calc(var(--u) * 3); }
+  .code b { font-size: max(22px, calc(var(--u) * 4.2)); }
+  .code span { text-align: center; }
+}
+
+/* Scene 4: rule */
+.tick { width: calc(var(--u) * 11); min-width: 64px; }
+.tick circle, .tick path { fill: none; stroke: var(--s-acc); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.tick circle { stroke-dasharray: 177; stroke-dashoffset: 177; }
+.tick path { stroke-dasharray: 44; stroke-dashoffset: 44; }
+.scene.on .tick circle { animation: p-draw .9s .1s both ease-out; }
+.scene.on .tick path { animation: p-draw .5s .9s both ease-out; }
+@keyframes p-draw { to { stroke-dashoffset: 0; } }
+
+/* Scene 5: call to action */
+.cta { display: inline-block; font-weight: 600; font-size: var(--t2); padding: .7em 1.5em; border-radius: 12px; background: var(--s-acc); color: #04252B; text-decoration: none; }
+.cta:hover { background: #8FDCE6; }
+.cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* Poster and controls */
+.veil { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 2.4); padding: calc(var(--u) * 4); text-align: center; background: radial-gradient(120% 90% at 18% 0%, #0E4A56 0%, #0A2A33 46%, #0B151C 100%); }
+.veil .big { font-family: var(--font-display); font-weight: 600; font-size: var(--t1); line-height: 1.12; max-width: 14em; text-wrap: balance; }
+.veil .sub { font-size: var(--t2); color: var(--s-mut); }
+.playbig { display: inline-flex; align-items: center; gap: .6em; font: inherit; font-weight: 600; font-size: var(--t2); padding: .7em 1.4em; border-radius: 999px; border: 0; background: var(--s-acc); color: #04252B; cursor: pointer; }
+.playbig svg { width: 1.1em; height: 1.1em; }
+.playbig:hover { background: #8FDCE6; }
+.playbig:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.stage.paused .scene * { animation-play-state: paused !important; }
+.ctrl { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.pp { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; }
+.pp svg { width: 16px; height: 16px; }
+.chs { flex: 1 1 auto; display: flex; gap: 4px; min-width: 0; }
+.ch { position: relative; height: 40px; padding: 0; border: 0; background: transparent; cursor: pointer; min-width: 0; }
+.ch::before { content: ""; position: absolute; left: 0; right: 0; top: 17px; height: 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
+.ch i { position: absolute; left: 1px; top: 18px; height: 4px; width: 0; border-radius: 999px; background: var(--accent); }
+.ch:hover::before { border-color: var(--accent); }
+.time { flex: none; font-family: var(--font-mono); font-size: .85rem; color: var(--muted); min-width: 5.6em; text-align: right; }
+.promo details { margin-top: 12px; color: var(--muted); font-size: .95rem; }
+.promo summary { cursor: pointer; font-weight: 600; color: var(--fg); }
+.promo details p { margin-top: 8px; max-width: 70ch; }
+@media (max-width: 520px) { .time { display: none; } .pp .pl { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .scene.on .in, .scene.on .out, .scene.on .lock *, .scene.on .tick *, .scene.on .sms .lnk { animation-duration: .01s !important; animation-delay: 0s !important; }
+}
 </style>
 
 <script>
@@ -348,6 +473,116 @@ try { var t0 = localStorage.getItem('digsec-theme'); if (t0 === 'dark' || t0 ===
         </ul>
         <a href="#result">Проверить себя по чек-листу</a>
       </aside>
+    </div>
+  </section>
+
+  <section class="promo" id="promo" aria-labelledby="promo-h">
+    <div class="wrap">
+      <div class="promo-head">
+        <p class="eyebrow">Видео</p>
+        <h2 id="promo-h">Ролик за 35 секунд</h2>
+      </div>
+      <div class="promo-box">
+        <div class="stage paused" id="stage" role="group" aria-label="Рекламный ролик о занятии. Без звука, с титрами">
+          <div class="scene" data-s="0" data-e="4">
+            <svg class="lock in" viewBox="0 0 64 64" aria-hidden="true">
+              <path class="sh" d="M22 29v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#62C7D4" stroke-width="5" stroke-linecap="round"/>
+              <rect class="bd" x="14" y="28" width="36" height="26" rx="5" fill="#62C7D4"/>
+              <circle cx="32" cy="39" r="3.4" fill="#0A2A33"/><rect x="30.6" y="40" width="2.8" height="7" rx="1.2" fill="#0A2A33"/>
+            </svg>
+            <h3 class="big in" style="--d:.3s"><em>Один клик</em> — и аккаунт уже не ваш</h3>
+            <p class="sub in" style="--d:1s">Как не попасться: 35 секунд</p>
+          </div>
+
+          <div class="scene" data-s="4" data-e="11">
+            <p class="k in">Фишинг</p>
+            <div class="sms in" style="--d:.3s">
+              <small>SMS · неизвестный номер</small>
+              <p>Ваша посылка задержана. Оплатите доставку 49 ₽ в течение 2 часов: <span class="lnk">pochta-dostavka24.top/pay</span></p>
+            </div>
+            <div class="chips">
+              <span class="chip in" style="--d:1.6s">Срочность</span>
+              <span class="chip in" style="--d:2.6s">Чужой адрес</span>
+              <span class="chip in" style="--d:3.6s">Просят данные карты</span>
+            </div>
+            <p class="sub in" style="--d:4.8s">Не открывайте ссылку. Зайдите в сервис сами.</p>
+          </div>
+
+          <div class="scene" data-s="11" data-e="18">
+            <p class="k in">Пароли</p>
+            <div class="stack">
+              <h3 class="mid out" style="--d:3.4s">Один пароль на все сайты — одна утечка на всё</h3>
+              <h3 class="mid in" style="--d:3.4s">Свой пароль для каждого сайта</h3>
+            </div>
+            <div class="rows" aria-hidden="true">
+              <div class="row in" style="--d:.4s"><span>Почта</span><span class="val"><span class="bad out" style="--d:3.4s">qwerty123</span><span class="ok in" style="--d:3.4s">t7!Qm-4Lx9vA</span></span></div>
+              <div class="row in" style="--d:.8s"><span>Банк</span><span class="val"><span class="bad out" style="--d:3.4s">qwerty123</span><span class="ok in" style="--d:3.6s">R2#pYe8-kWz5</span></span></div>
+              <div class="row in" style="--d:1.2s"><span>Магазин</span><span class="val"><span class="bad out" style="--d:3.4s">qwerty123</span><span class="ok in" style="--d:3.8s">m9Zc!3hN-uB6</span></span></div>
+            </div>
+            <p class="sub in" style="--d:4.4s">Запоминать их не нужно: всё хранит менеджер паролей.</p>
+          </div>
+
+          <div class="scene" data-s="18" data-e="25">
+            <p class="k in">2FA</p>
+            <h3 class="mid in" style="--d:.2s">Второй замок на вашей двери</h3>
+            <div class="flow">
+              <span class="chip acc in" style="--d:.8s">Пароль</span>
+              <span class="arr in" style="--d:1.3s" aria-hidden="true">→</span>
+              <span class="chip acc in" style="--d:1.6s">Код или ключ доступа</span>
+              <span class="arr in" style="--d:2.1s" aria-hidden="true">→</span>
+              <span class="chip good in" style="--d:2.4s">Вход</span>
+            </div>
+            <div class="code in" style="--d:3.2s"><b>482 913</b><span>Код из SMS.<br>Никому не диктуйте,<br>даже «банку»</span></div>
+            <p class="sub in" style="--d:4.6s">Надёжнее всего — ключ доступа.</p>
+          </div>
+
+          <div class="scene" data-s="25" data-e="30">
+            <svg class="tick" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M19 33l9 9 17-19"/></svg>
+            <p class="k in" style="--d:.2s">Главное правило</p>
+            <h3 class="big in" style="--d:.4s">Подтверждайте только тот вход, который <em>начали сами</em></h3>
+            <p class="sub in" style="--d:1.6s">«Служба безопасности» просит код? Кладите трубку.</p>
+          </div>
+
+          <div class="scene" data-s="30" data-e="35">
+            <p class="k in">Практикум</p>
+            <h3 class="big in" style="--d:.2s">Защитите свои аккаунты за одно занятие</h3>
+            <div class="chips">
+              <span class="chip acc in" style="--d:.9s">5 блоков</span>
+              <span class="chip acc in" style="--d:1.2s">4 тренажёра</span>
+              <span class="chip acc in" style="--d:1.5s">Тест на фишинг</span>
+              <span class="chip acc in" style="--d:1.8s">Чек-лист</span>
+            </div>
+            <a class="cta in" style="--d:2.2s" href="#risks">Начать с блока 1</a>
+          </div>
+
+          <div class="veil" id="veil">
+            <p class="big">Безопасность в цифровой среде</p>
+            <p class="sub">Ролик · 35 секунд · без звука, с титрами</p>
+            <button type="button" class="playbig" id="playbig">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg>Смотреть ролик
+            </button>
+          </div>
+        </div>
+
+        <div class="ctrl">
+          <button type="button" class="btn primary pp" id="pp" aria-label="Смотреть ролик">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg><span class="pl">Смотреть</span>
+          </button>
+          <div class="chs" id="chs">
+            <button type="button" class="ch" style="flex:4" aria-label="Сцена 1: вступление"><i></i></button>
+            <button type="button" class="ch" style="flex:7" aria-label="Сцена 2: фишинг"><i></i></button>
+            <button type="button" class="ch" style="flex:7" aria-label="Сцена 3: пароли"><i></i></button>
+            <button type="button" class="ch" style="flex:7" aria-label="Сцена 4: двухфакторная аутентификация"><i></i></button>
+            <button type="button" class="ch" style="flex:5" aria-label="Сцена 5: главное правило"><i></i></button>
+            <button type="button" class="ch" style="flex:5" aria-label="Сцена 6: приглашение на занятие"><i></i></button>
+          </div>
+          <span class="time" id="ptime">0:00 / 0:35</span>
+        </div>
+        <details>
+          <summary>Текст ролика</summary>
+          <p>Один клик — и аккаунт уже не ваш. Фишинговое сообщение давит срочностью, ведёт на чужой адрес и просит данные карты: не открывайте ссылку, зайдите в сервис сами. Один пароль на все сайты означает, что одна утечка открывает всё, поэтому у каждого сайта должен быть свой пароль, а запоминает их менеджер паролей. Двухфакторная аутентификация ставит второй замок: после пароля нужен код или ключ доступа. Код никому не диктуйте, даже «банку». Главное правило: подтверждайте только тот вход, который начали сами. В практикуме пять блоков, четыре тренажёра, тест на фишинг и чек-лист.</p>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -1019,5 +1254,107 @@ try { var t0 = localStorage.getItem('digsec-theme'); if (t0 === 'dark' || t0 ===
     });
   });
   updateProgress();
+})();
+</script>
+<script>
+/* Promo video: a timeline of six scenes. Click the poster to start; pause and chapter buttons below. */
+(function () {
+  var root = document.getElementById('promo');
+  if (!root) return;
+  var stage = document.getElementById('stage');
+  var scenes = [].slice.call(stage.querySelectorAll('.scene'));
+  var starts = scenes.map(function (s) { return +s.getAttribute('data-s'); });
+  var ends = scenes.map(function (s) { return +s.getAttribute('data-e'); });
+  var TOTAL = ends[ends.length - 1];
+  var veil = document.getElementById('veil');
+  var pp = document.getElementById('pp');
+  var ppLabel = pp.querySelector('.pl');
+  var ppIcon = pp.querySelector('svg');
+  var timeEl = document.getElementById('ptime');
+  var chapters = [].slice.call(document.querySelectorAll('#chs .ch'));
+  var fills = chapters.map(function (c) { return c.querySelector('i'); });
+  var PLAY = '<path d="M3 1.5v13l11-6.5z" fill="currentColor"/>';
+  var PAUSE = '<path d="M3 1.5h3.4v13H3zM9.6 1.5H13v13H9.6z" fill="currentColor"/>';
+  var REPLAY = '<path d="M8 2.5a5.5 5.5 0 1 1-5.2 3.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M1.2 2.2l1.9 4.6 4.3-2.2z" fill="currentColor"/>';
+  var t = 0, last = 0, cur = -1, playing = false, ended = false, raf = 0;
+
+  function fmt(x) { var m = Math.floor(x / 60), s = Math.floor(x % 60); return m + ':' + (s < 10 ? '0' : '') + s; }
+  function indexAt(x) {
+    for (var i = 0; i < scenes.length; i++) { if (x >= starts[i] && x < ends[i]) return i; }
+    return scenes.length - 1;
+  }
+  function show(i) {
+    if (i === cur) return;
+    scenes.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+    cur = i;
+  }
+  function render() {
+    fills.forEach(function (f, k) {
+      var p = (t - starts[k]) / (ends[k] - starts[k]);
+      f.style.width = 'calc(' + Math.max(0, Math.min(1, p)) * 100 + '% - 2px)';
+    });
+    timeEl.textContent = fmt(Math.min(t, TOTAL)) + ' / ' + fmt(TOTAL);
+  }
+  function setButton(state) {
+    var label = state === 'pause' ? 'Пауза' : state === 'replay' ? 'Ещё раз' : 'Смотреть';
+    ppIcon.innerHTML = state === 'pause' ? PAUSE : state === 'replay' ? REPLAY : PLAY;
+    ppLabel.textContent = label;
+    pp.setAttribute('aria-label', label === 'Смотреть' ? 'Смотреть ролик' : label === 'Пауза' ? 'Поставить на паузу' : 'Смотреть ещё раз');
+  }
+  function go(time) {
+    t = time; ended = false;
+    scenes.forEach(function (s) { s.classList.remove('on'); });
+    cur = -1;
+    void stage.offsetWidth; /* restart the scene's animations */
+    show(indexAt(t));
+    render();
+  }
+  function tick(now) {
+    if (!playing) return;
+    t += Math.min((now - last) / 1000, 0.25);
+    last = now;
+    if (t >= TOTAL) { finish(); return; }
+    show(indexAt(t));
+    render();
+    raf = requestAnimationFrame(tick);
+  }
+  function play() {
+    if (ended) go(0);
+    if (cur === -1) go(t);
+    veil.hidden = true;
+    stage.classList.remove('paused');
+    playing = true;
+    last = performance.now();
+    setButton('pause');
+    raf = requestAnimationFrame(tick);
+  }
+  function pause() {
+    playing = false;
+    cancelAnimationFrame(raf);
+    stage.classList.add('paused');
+    setButton('play');
+  }
+  function finish() {
+    playing = false; ended = true; t = TOTAL;
+    cancelAnimationFrame(raf);
+    render();
+    setButton('replay');
+  }
+  function toggle() { if (playing) pause(); else play(); }
+
+  document.getElementById('playbig').addEventListener('click', function (e) { e.stopPropagation(); play(); });
+  pp.addEventListener('click', toggle);
+  stage.addEventListener('click', function (e) {
+    if (e.target.closest('a') || e.target.closest('.veil')) return;
+    toggle();
+  });
+  chapters.forEach(function (c, k) {
+    c.addEventListener('click', function () {
+      go(starts[k]);
+      if (!playing) play();
+    });
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && playing) pause(); });
+  render();
 })();
 </script>
