@@ -256,11 +256,11 @@ td:first-child { font-weight: 600; }
 .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
 .progress { margin-top: 12px; color: var(--muted); }
 
-.srcs { margin: 12px 0 0; padding-left: 1.2rem; display: grid; gap: 6px; }
+.contacts-title { font-size: 1.15rem; color: var(--fg); margin-bottom: 8px; }
 footer { border-top: 1px solid var(--line); padding-block: 32px 56px; color: var(--muted); font-size: .9rem; }
 
 .btn, .check label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.src a, .srcs a { overflow-wrap: anywhere; }
+.src a, footer a { overflow-wrap: anywhere; }
 
 /* Tablets and phones: tables turn into cards, one per row */
 @media (max-width: 720px) {
@@ -641,21 +641,8 @@ try { var t0 = localStorage.getItem('digsec-theme'); if (t0 === 'dark' || t0 ===
 
 <footer>
   <div class="wrap">
-    <p><strong>Источники</strong>. Рекомендации и данные актуальны на 1 декабря 2026 года. Пункты меню в сервисах могут меняться.</p>
-    <ul class="srcs">
-      <li><a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing">CISA: Recognize and Report Phishing</a></li>
-      <li><a href="https://www.cisa.gov/MFA">CISA: Multifactor Authentication</a></li>
-      <li><a href="https://cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf">CISA: Implementing Phishing-Resistant MFA</a></li>
-      <li><a href="https://pages.nist.gov/800-63-4/sp800-63b/passwords">NIST SP 800-63B-4: Passwords</a></li>
-      <li><a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST SP 800-63B-4: Authenticators</a></li>
-      <li><a href="https://www.verizon.com/about/news/breach-industry-wide-dbir-finds">Verizon: DBIR 2026, пресс-релиз</a></li>
-      <li><a href="https://keepnetlabs.com/blog/2026-verizon-data-breach-investigations-report">Keepnet: обзор Verizon DBIR 2026</a></li>
-      <li><a href="https://support.google.com/accounts/answer/185839">Справка Google: 2-Step Verification</a></li>
-      <li><a href="https://yandex.ru/support/id/ru/authorization/twofa-on">Справка Яндекс ID: одноразовые пароли</a></li>
-      <li><a href="https://profile.ru/news/society/chto-takoe-dvuhfaktornaya-autentifikaciya-na-gosuslugah-i-kak-ona-rabotaet-1398806/amp/">Деловой журнал «Профиль»: 2FA на Госуслугах</a></li>
-      <li><a href="https://t-j.ru/guide/2fa/">Т—Ж: инструкция по двухфакторной аутентификации</a></li>
-      <li><a href="https://blog.whatsapp.com/one-billion-people-are-now-protected-with-passkeys-on-whatsapp-plus-more-account-security-features?lang=ru">Блог WhatsApp: ключи доступа и двухшаговая проверка</a></li>
-    </ul>
+    <h2 class="contacts-title">Контакты</h2>
+    <p>Почта для связи: <a href="mailto:darinanorina@gmail.com">darinanorina@gmail.com</a></p>
   </div>
 </footer>
 
