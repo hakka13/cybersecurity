@@ -306,6 +306,18 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 56px; color: var
   * { transition: none !important; }
 }
 
+/* Phones: larger text. Everything sized in rem grows with the root size. */
+@media (max-width: 640px) {
+  html { font-size: 112.5%; }
+  body { line-height: 1.55; }
+  .eyebrow, .goal-h, .tag, .meta, td[data-label]::before { font-size: .85rem; }
+  .goal-list span, .src, .qhead, footer, .promo details { font-size: 1rem; }
+  .lead, .intro, .mtext, .ask { font-size: 1.15rem; }
+  .urlbar, .btn.opt.mono { font-size: 1rem; }
+  .btn { font-size: 1rem; }
+  th { font-size: .95rem; }
+}
+
 /* ===== Promo video (animated, no external files) ===== */
 .promo { padding-block: 8px 56px; }
 .promo-head { display: grid; gap: 8px; margin-bottom: 20px; }
@@ -325,7 +337,9 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 56px; color: var
   user-select: none; -webkit-user-select: none;
 }
 @media (max-width: 640px) { .stage { aspect-ratio: 4 / 5; --u: 1.7cqw; } }
+@media (max-width: 640px) { .stage { --t1: max(27px, calc(var(--u) * 5.2)); --t2: max(17px, calc(var(--u) * 2.7)); --t3: max(14px, calc(var(--u) * 1.8)); } }
 @media (max-width: 400px) { .stage { aspect-ratio: 2 / 3; } .scene { gap: calc(var(--u) * 1.3); padding-block: calc(var(--u) * 2.5); } }
+@media (max-width: 360px) { .stage { aspect-ratio: 5 / 9; } .scene { padding-inline: calc(var(--u) * 3); } .val > * { white-space: nowrap; } .row { grid-template-columns: 4.6em 1fr; } }
 .scene {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: calc(var(--u) * 2); padding: calc(var(--u) * 4) calc(var(--u) * 5); text-align: center;
